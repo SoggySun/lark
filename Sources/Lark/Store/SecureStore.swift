@@ -21,6 +21,9 @@ enum SecureStore {
     /// The encryption key lives in Lark's single Keychain item (see Keychain.swift).
     /// nil if the Keychain refused access: Lark then neither reads nor writes encrypted files.
     private static let key: SymmetricKey? = {
+        // A separate developer data folder (LARK_DATA_DIR) is throwaway: use a temporary in-memory key
+        // and never touch your Keychain.
+        if ProcessInfo.processInfo.environment["LARK_DATA_DIR"] != nil { return SymmetricKey(size: .bits256) }
         if let b64 = Keychain.get("storage-key"), let d = Data(base64Encoded: b64), d.count == 32 {
             return SymmetricKey(data: d)
         }
@@ -115,4 +118,19 @@ enum CachePolicy {
             }
         }
     }
+}
+
+/// Where Lark keeps its data. Developers can point it elsewhere with the LARK_DATA_DIR environment
+/// variable (for screenshots or testing without touching your real library).
+enum AppPaths {
+    static let support: URL = {
+        if let custom = ProcessInfo.processInfo.environment["LARK_DATA_DIR"], !custom.isEmpty {
+            return URL(fileURLWithPath: custom, isDirectory: true)
+        }
+        return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Lark", isDirectory: true)
+    }()
+
+    /// LARK_OFFLINE=1 turns off online book lookups (for screenshots and tests).
+    static var offline: Bool { ProcessInfo.processInfo.environment["LARK_OFFLINE"] == "1" }
 }

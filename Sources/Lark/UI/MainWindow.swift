@@ -379,9 +379,11 @@ private struct BarIcon: View {
 
 /// Your initials, from your Mac account name.
 struct Avatar: View {
+    /// Your Mac account name (LARK_DISPLAY_NAME overrides it, e.g. for screenshots).
+    static var name: String { ProcessInfo.processInfo.environment["LARK_DISPLAY_NAME"] ?? NSFullUserName() }
     var size: CGFloat = 30
     var body: some View {
-        let initials = NSFullUserName().split(separator: " ").prefix(2).compactMap { $0.first }.map(String.init).joined()
+        let initials = Avatar.name.split(separator: " ").prefix(2).compactMap { $0.first }.map(String.init).joined()
         Text(initials.isEmpty ? "?" : initials.uppercased())
             .font(.system(size: size * 0.38, weight: .semibold))
             .foregroundStyle(.white)
@@ -403,7 +405,7 @@ private struct ProfileCard: View {
             HStack(spacing: 12) {
                 Avatar(size: 44)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(account.displayName ?? NSFullUserName()).font(.system(size: 14, weight: .semibold))
+                    Text(account.displayName ?? Avatar.name).font(.system(size: 14, weight: .semibold))
                     Text(account.isSignedIn ? "Signed in with Apple" : "This Mac only").font(.system(size: 12)).foregroundStyle(.secondary)
                 }
             }

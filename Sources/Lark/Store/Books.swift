@@ -58,8 +58,7 @@ final class BookStore: ObservableObject {
     @Published var lastError: String?
 
     let root: URL = {
-        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Lark/Books", isDirectory: true)
+        let dir = AppPaths.support.appendingPathComponent("Books", isDirectory: true)
         SecureStore.lockDown(dir)
         return dir
     }()
@@ -113,7 +112,7 @@ final class BookStore: ObservableObject {
                     save()
                     importing.removeAll { $0 == name }
                     // Finding out about the book happens in the background; the book is ready to read now.
-                    Task { await lookUp(book.id) }
+                    if !AppPaths.offline { Task { await lookUp(book.id) } }
                 } catch {
                     lastError = "Couldn't open \(url.lastPathComponent): \(error.localizedDescription)"
                 }
@@ -177,6 +176,11 @@ final class BookStore: ObservableObject {
             b.finishedChapters.formUnion(finished)
             b.lastOpened = updated
         }
+    }
+
+    /// Replaces what Lark knows about a book (used when you correct its details).
+    func setInfo(_ id: UUID, _ info: BookInfo) {
+        update(id) { $0.info = info }
     }
 
     func finishChapter(_ id: UUID, _ chapter: Int) {

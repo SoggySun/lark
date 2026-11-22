@@ -32,8 +32,7 @@ final class Library: ObservableObject {
     @Published private(set) var items: [ReadingItem] = []
 
     private let file: URL = {
-        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Lark", isDirectory: true)
+        let dir = AppPaths.support
         SecureStore.lockDown(dir)
         return dir.appendingPathComponent("library.json")
     }()

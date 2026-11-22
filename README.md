@@ -1,71 +1,155 @@
-# Lark
+<p align="center"><img src="docs/logo.png" width="128" alt="Lark"></p>
 
-A Mac app that reads to you. Lark reads web novels, articles, EPUB books and anything you select, in natural voices (ElevenLabs, or free voices on your Mac), and skips the clutter: menus, ads, author's notes, "please vote" plugs and anti-piracy watermarks.
+<h1 align="center">Lark</h1>
 
-Black and gold, with the passage being read lighting up word by word.
+<p align="center"><b>A Mac app that reads to you.</b><br>
+Web novels, articles, EPUB books and anything you select, read aloud in natural voices, with the clutter left out.</p>
+
+<p align="center">
+<a href="../../releases/latest">Download for Apple silicon</a> ·
+<a href="#features">Features</a> ·
+<a href="#install">Install</a> ·
+<a href="#privacy-and-security">Privacy</a>
+</p>
+
+![Reader](docs/screenshots/reader.jpg)
+
+| Books | Book page |
+| --- | --- |
+| ![Bookshelf](docs/screenshots/books.jpg) | ![Book page](docs/screenshots/detail.jpg) |
+
+| New reading | Settings |
+| --- | --- |
+| ![New reading](docs/screenshots/new.jpg) | ![Settings](docs/screenshots/settings.jpg) |
+
+<sub>Screenshots use original sample books written for this page.</sub>
+
+## What it is
+
+Lark turns reading into listening. Select text in any app and press **⌥⌘R**, point it at the chapter open in your browser, or add your EPUB books, and it reads to you in an ElevenLabs voice (such as Callum), a voice you've designed, or a free voice on your Mac.
+
+What makes it different is that it knows **what not to read**. Web pages are full of menus, ads, "please vote" plugs, author's notes and, on some reading sites, invisible anti-copy characters and watermark lines. Lark strips all of that and reads only the story, then turns the page to the next chapter on its own.
 
 ## Features
 
-- **Read anything, anywhere.** Select text and press **⌥⌘R**, or right-click → **Services → Read with Lark**. With nothing selected, Lark reads the main text of the window you're looking at.
-- **Web novels.** Reads the chapter open in Safari, Chrome, Arc, Brave or Edge, and turns the page to the next chapter on its own.
-- **Your bookshelf.** Add EPUBs and Lark looks up each book (author, first release, genres, cover) from Wikipedia and Open Library, keeps your place, and plays chapter after chapter.
-- **Smart clean-up.** Built-in rules plus an optional AI model (Ollama on your Mac, or Gemini, Groq, OpenRouter, DeepSeek, Claude, OpenAI and others; you choose and order them) to drop anything that isn't the story. Hidden copy-protection characters and tracking lines are stripped before reading.
-- **Voices.** Any ElevenLabs voice in your account (including ones you design or clone), the Mac's built-in voices, or a local voice server such as Kokoro.
-- **Karaoke reader.** Words light up as they're spoken. Click any paragraph or drag the progress bar to jump.
-- **Private by design.** Everything Lark stores is encrypted (AES-256, key in your Keychain). Optional Sign in with Apple and iCloud sync are end-to-end encrypted. See [docs/Release.md](docs/Release.md).
+- **Read anything, anywhere.**
+  - Select text in any app and press **⌥⌘R**.
+  - Or **right-click → Services → Read with Lark**.
+  - With nothing selected, ⌥⌘R reads the main text of the window you're looking at.
+- **Web novels.** Reads the chapter open in Safari, Chrome, Arc, Brave or Edge as you see it (including sites that load chapters with JavaScript), and opens the next chapter automatically.
+- **Your bookshelf.** Drop in EPUBs. Lark identifies each book (author, first release, genres, cover and summary) from Wikipedia, Open Library and Google Books, shows chapters and listening time, and remembers your place down to the paragraph.
+- **Words light up as they're read.** The current passage is highlighted word by word in time with the voice. Click any paragraph, or drag the progress bar, to jump there.
+- **Knows what to skip.**
+  - Built-in rules and a "main text" finder that work with no AI at all.
+  - An optional AI pass with the model of your choice: Ollama on your Mac (free and private), or Gemini, Groq, OpenRouter, DeepSeek, Claude, OpenAI, Grok or Perplexity. Lark falls back to the next one if a model hits its limit.
+- **Voices.**
+  - Any voice in your ElevenLabs account, including ones you design or clone.
+  - Mac voices, or a free local voice model such as Kokoro.
+  - Expressiveness and delivery controls for long reads.
+- **Lives in your menu bar.** A dropdown with what's playing and quick actions, global shortcuts, and a floating mini player. A full window with Reader, Books and Readings when you want it.
+- **Black and gold.** A calm reading design with serif type, five other accent colours, and light mode support.
+- **Private by design.** Everything Lark stores is encrypted on your Mac. Optional Sign in with Apple and end-to-end encrypted iCloud sync (see [Privacy](#privacy-and-security)).
 
-## Install (Apple silicon Macs)
+## Requirements
 
-1. Download **Lark-arm64.zip** from the latest release on GitHub and unzip it.
+- A Mac with **Apple silicon** (M1 or later)
+- **macOS 14 Sonoma or later**
+- For ElevenLabs voices: an [ElevenLabs](https://elevenlabs.io) account and API key. Mac voices work without one.
+
+## Install
+
+1. Download **Lark-arm64.zip** from [Releases](../../releases/latest) and unzip it.
 2. Move **Lark.app** to your Applications folder.
-3. This build isn't notarized by Apple yet, so the first time, **right-click Lark.app → Open → Open**. If macOS says it's damaged, run this once:
+3. The app isn't notarised by Apple yet, so the first time, **right-click Lark.app → Open → Open**. If macOS says the app is damaged, run this once:
    ```bash
    xattr -dr com.apple.quarantine /Applications/Lark.app
    ```
-4. When asked, allow **Accessibility** (System Settings → Privacy & Security). Lark needs it to read selected text and windows.
+4. When asked, allow **Accessibility** in System Settings → Privacy & Security. Lark needs it to read selected text and windows.
+5. Open **Settings → Voices**, paste your ElevenLabs API key and click **Load my ElevenLabs voices**, or pick a Mac voice.
 
-Requires macOS 14 or later on Apple silicon (M1 or newer).
+## Using Lark
+
+| How | What it does |
+| --- | --- |
+| **⌥⌘R** | Read the selection, or the page if nothing is selected |
+| **⌥⌘W** | Read the whole front window |
+| **⌥⌘P** | Pause / resume |
+| **⌥⌘→ / ⌥⌘←** | Next / previous passage |
+| **⌥⌘.** | Stop |
+| Right-click → **Services → Read with Lark** | Read exactly what you selected |
+| Right-click → **Services → Read with Lark (Clean Up First)** | Clean up the selection, then read it |
+| Menu bar → Lark | What's playing, and read from selection, browser tab, window or clipboard |
+| **Space**, **⌘N**, **⌘O**, **⌘,** | In Lark's window: play/pause, new reading, add books, settings |
+
+If **Read with Lark** doesn't appear under Services, turn it on in System Settings → Keyboard → Keyboard Shortcuts → Services → Text. You can also give it your own shortcut there.
+
+**Free AI clean-up:** install [Ollama](https://ollama.com) and run `ollama pull llama3.2:3b`. Lark uses it automatically. The built-in rules work without it.
+
+**Better free voices:** download a Premium voice in System Settings → Accessibility → Spoken Content → System Voice → Manage Voices, and Lark switches to it.
 
 ## Build from source
 
-Needs Xcode (or the Xcode command-line tools) on an Apple silicon Mac.
+You need Xcode 16 or later, or the matching Swift toolchain, on an Apple silicon Mac.
 
 ```bash
 git clone https://github.com/IamTarfeeKham/lark.git
 cd lark
-./scripts/build-app.sh
+./scripts/build-app.sh      # builds build/Lark.app
 open build/Lark.app
 ```
 
-## Using Lark
+| Command | Result |
+| --- | --- |
+| `./scripts/build-app.sh` | Builds, signs (hardened runtime) and registers the right-click service |
+| `LARK_SIGN_IDENTITY=… LARK_PROFILE=… ./scripts/build-app.sh` | Release build with Sign in with Apple and iCloud ([docs/Release.md](docs/Release.md)) |
+| `./scripts/notarize.sh` | Notarises a release build and makes a shareable zip |
+| `LARK_DATA_DIR=/tmp/lark open build/Lark.app` | Runs with a separate, throwaway library (for testing) |
 
-| Keys | Action |
-|---|---|
-| ⌥⌘R | Read the selection, or the page if nothing is selected |
-| ⌥⌘W | Read the whole front window |
-| ⌥⌘P | Pause / resume |
-| ⌥⌘→ / ⌥⌘← | Next / previous passage |
-| ⌥⌘. | Stop |
-| Space | Play / pause (in Lark's window) |
-| ⌘N / ⌘O / ⌘, | New reading / add books / settings |
+## How it works
 
-**Voices:** Settings → Voices. Paste an ElevenLabs API key and load your voices, or pick a Mac voice. For the most natural free Mac voices, download a Premium voice in System Settings → Accessibility → Spoken Content.
+| Part | What it does |
+| --- | --- |
+| Capture | Accessibility reads selections and windows; Apple's on-device text recognition reads apps that hide their text. |
+| Clean-up | Hidden-character removal, a paragraph scorer that finds the main text, clutter rules, and an optional AI pass that returns only paragraph numbers to skip. |
+| Voices | ElevenLabs with per-character timestamps, Mac voices, or a local OpenAI-compatible voice server. |
+| Reader | SwiftUI, with the word highlighting drawn by Core Animation (`UI/KaraokePassage.swift`). |
+| Books | EPUB unpacking and table of contents parsing, with book details from Wikipedia, Open Library and Google Books. |
 
-**Clean-up:** Settings → Clean-up. The built-in rules are always on and free. For the AI layer, install [Ollama](https://ollama.com) and run `ollama pull llama3.2:3b`, or enable another provider and paste its key.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for more.
 
-## Project layout
+## Privacy and security
 
-| Folder | What's in it |
-|---|---|
-| `Sources/Lark/App` | App entry, menus, logo and app state |
-| `Sources/Lark/Capture` | Reading selections and windows (Accessibility, screen text recognition), hotkeys, right-click service |
-| `Sources/Lark/Filter` | Hidden-character stripping, clutter rules, AI providers, finding the main text, web pages |
-| `Sources/Lark/Voice` | ElevenLabs, Mac voices, local voice server, player with word timings |
-| `Sources/Lark/Store` | Settings, library, books and EPUB import, encryption, Keychain, Sign in with Apple, iCloud sync |
-| `Sources/Lark/UI` | Window, sidebar, reader, karaoke view, bookshelf, player bar, settings |
-| `scripts` | `build-app.sh` builds and signs the app; `notarize.sh` notarizes a release |
-| `docs` | Release and security notes |
+- **No Lark server, no analytics, no tracking.**
+- **Encrypted on your Mac.** Your library, imported books, saved audio and word timings are encrypted with AES-256. The key lives in your Keychain, only on this Mac, and is never synced.
+- **Keys stay local.** Your ElevenLabs and AI keys live in the Keychain and are only sent to their own services.
+- **Secure connections only.** Everything goes over https. Plain http is allowed only to services running on your own Mac (Ollama, a local voice server). Web pages and audio are cached in memory, never on disk.
+- **Hardened runtime.** The app only has the extra permission it needs to talk to Safari and Chrome.
+- **What leaves your Mac, and only when you use it:**
+  - Text you ask to hear goes to your voice provider.
+  - The opening of each paragraph goes to your AI provider, if you turn AI clean-up on.
+  - Book title and author go to Wikipedia, Open Library and Google Books when you add a book.
+- **Optional sync** uses Sign in with Apple and your own iCloud private database, with content in CloudKit's end-to-end encrypted fields. It's built in, and switches on in builds signed with an Apple Developer account ([docs/Release.md](docs/Release.md)).
 
-## Privacy
+## Limitations
 
-Lark has no server and no analytics. Your library, books and saved audio are encrypted on your Mac. Text is sent only to the services you choose (your voice provider, and your AI provider if you turn the AI clean-up on). Book lookups send only the title and author to Wikipedia, Open Library and Google Books.
+- **Not notarised yet,** so the first launch needs right-click → Open.
+- **Sign in with Apple and iCloud sync** need a build signed with an Apple Developer account. The public download keeps everything on one Mac.
+- Apple's Siri voices aren't available to other apps; for natural free voices, use a Premium Mac voice or a local model.
+- Lark reads only what you can already see. Respect each site's terms and the authors whose work you listen to.
+
+## Roadmap
+
+- Developer ID signing and notarisation, with Sign in with Apple and iCloud sync switched on
+- PDF support
+- Chapter downloads for offline listening
+- An Intel / Universal build
+
+## Credits
+
+- Word-highlight animation adapted from [Encore](https://github.com/IamTarfeeKham/encore).
+- Book details from [Wikipedia](https://www.wikipedia.org), [Open Library](https://openlibrary.org) and [Google Books](https://books.google.com).
+- Voices by [ElevenLabs](https://elevenlabs.io) and Apple. "ElevenLabs" is a trademark of its owner; Lark is an independent project and isn't affiliated with or endorsed by ElevenLabs or Apple.
+
+## License
+
+[MIT](LICENSE)

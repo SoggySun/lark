@@ -166,7 +166,8 @@ struct BookshelfView: View {
         let n = books.books.count
         guard n > 0 else { return "Add EPUB files and Lark reads them to you, chapter by chapter." }
         let hours = Double(books.books.reduce(0) { $0 + $1.wordCount }) / (165 * settings.speed * 60)
-        return "\(n) book\(n == 1 ? "" : "s") · about \(Int(hours.rounded()).formatted()) hours of listening"
+        let h = max(1, Int(hours.rounded()))
+        return "\(n) book\(n == 1 ? "" : "s") · about \(h.formatted()) hour\(h == 1 ? "" : "s") of listening"
     }
 
     private var emptyState: some View {
