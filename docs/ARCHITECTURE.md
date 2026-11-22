@@ -40,7 +40,8 @@ Lark reads the page as the browser shows it (many reading sites load chapters wi
 
 ## Storage and security (`Store/SecureStore.swift`, `Store/Keychain.swift`)
 
-- Everything Lark writes (library, books, audio, timings) is sealed with AES-256-GCM. The key is created on first launch and kept in one Keychain item (this Mac only, never synced). If the Keychain refuses access, Lark doesn't replace the key or save anything.
+- Everything Lark writes (library, books, audio, timings) is sealed with AES-256-GCM. The key is created on first launch and never leaves the Mac. If it can't be read, Lark doesn't replace it or save anything.
+- Secrets (that key and your API keys) live in one Keychain item when Lark is signed with a developer certificate (a Team ID), since macOS then keeps "Always Allow" across updates. Ad-hoc builds keep them in `secrets.sealed`, encrypted with a key in `.lark-key`, both owner-only files in Lark's folder; otherwise macOS would ask for the login password after every update. Secrets found in the Keychain are moved over once.
 - The web cache is kept in memory only.
 - Network: https only, except to services on the same Mac (`NetworkPolicy`).
 - Hardened runtime, with only the Apple Events entitlement (to talk to browsers).

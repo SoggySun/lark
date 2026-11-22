@@ -5,8 +5,9 @@ import Security
 /// Encrypts everything Lark writes to disk: your library, imported books, saved audio and word timings.
 ///
 /// - AES-256-GCM (authenticated encryption: tampered files are rejected, not silently misread).
-/// - The key is created on first launch and kept in the macOS Keychain, readable only by Lark, only on this
-///   Mac, and only while you're logged in and the Mac is unlocked. It never leaves the device and is never synced.
+/// - The key is created on first launch and kept with Lark's other secrets (see Keychain.swift): in the macOS
+///   Keychain for builds with a developer certificate, otherwise in an owner-only encrypted file. It never
+///   leaves the device and is never synced.
 /// - Files Lark wrote before encryption existed are read once and rewritten encrypted.
 enum SecureStore {
     private static let magic = Data("LARKENC1".utf8)

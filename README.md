@@ -120,8 +120,9 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for more.
 ## Privacy and security
 
 - **No Lark server, no analytics, no tracking.**
-- **Encrypted on your Mac.** Your library, imported books, saved audio and word timings are encrypted with AES-256. The key lives in your Keychain, only on this Mac, and is never synced.
-- **Keys stay local.** Your ElevenLabs and AI keys live in the Keychain and are only sent to their own services.
+- **Encrypted on your Mac.** Your library, imported books, saved audio and word timings are encrypted with AES-256. The key never leaves this Mac and is never synced.
+- **Keys stay local.** Your ElevenLabs and AI keys are stored encrypted on this Mac and only sent to their own services.
+- **No password prompts.** Builds signed with an Apple developer certificate keep secrets in the macOS Keychain. Builds without one (including the current download) keep them in an encrypted file in Lark's private folder, readable only by your user account, because macOS would otherwise ask for your password after every update.
 - **Secure connections only.** Everything goes over https. Plain http is allowed only to services running on your own Mac (Ollama, a local voice server). Web pages and audio are cached in memory, never on disk.
 - **Hardened runtime.** The app only has the extra permission it needs to talk to Safari and Chrome.
 - **What leaves your Mac, and only when you use it:**
