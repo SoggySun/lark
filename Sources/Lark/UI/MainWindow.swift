@@ -82,7 +82,7 @@ final class MainWindowController: NSObject, NSWindowDelegate {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1180, height: 760),
                              styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                              backing: .buffered, defer: false)
-            w.title = "Lark"
+            w.title = "Canto"
             w.titleVisibility = .hidden
             w.titlebarAppearsTransparent = true
             w.contentView = NSHostingView(rootView: root)
@@ -415,7 +415,7 @@ private struct ProfileCard: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Label("Sign in with Apple isn't set up yet", systemImage: "person.crop.circle.badge.exclamationmark")
                         .font(.system(size: 12, weight: .medium))
-                    Text("It switches on once Lark is signed with an Apple Developer account (see Release.md).")
+                    Text("It switches on once Canto is signed with an Apple Developer account (see Release.md).")
                         .font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
             case .signedOut, .failed, .signingIn:
@@ -545,7 +545,7 @@ struct Sidebar: View {
                 }
                 pendingBookRemoval = nil
             }
-        } message: { Text("The books and your place in them are removed from Lark. Your original EPUB files aren't touched.") }
+        } message: { Text("The books and your place in them are removed from Canto. Your original EPUB files aren't touched.") }
         .confirmationDialog("Remove all readings?", isPresented: $confirmClearAll) {
             Button("Remove All", role: .destructive) { library.clearAll(); nav.selection = []; nav.viewingID = nil }
         } message: { Text("This removes every saved reading and your place in each. It can't be undone.") }

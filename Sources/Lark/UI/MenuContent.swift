@@ -45,12 +45,12 @@ struct MenuContent: View {
             Rectangle().fill(Palette.hairline).frame(height: 1)
 
             HStack(spacing: 2) {
-                Button { AppDelegate.openMain() } label: { Text("Open Lark").font(.system(size: 12, weight: .medium)) }
+                Button { AppDelegate.openMain() } label: { Text("Open Canto").font(.system(size: 12, weight: .medium)) }
                     .buttonStyle(QuietButtonStyle())
                 Spacer()
                 FooterIcon(symbol: "pip", help: "Mini player") { AppDelegate.showPlayer() }
                 FooterIcon(symbol: "gearshape", help: "Settings") { AppDelegate.openSettings() }
-                FooterIcon(symbol: "power", help: "Quit Lark") { NSApp.terminate(nil) }
+                FooterIcon(symbol: "power", help: "Quit Canto") { NSApp.terminate(nil) }
             }
         }
         .padding(14)
@@ -100,7 +100,7 @@ struct MenuContent: View {
             .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Palette.wash))
         } else {
             VStack(alignment: .leading, spacing: 3) {
-                Text("Lark").font(.system(size: 13, weight: .semibold))
+                Text("Canto").font(.system(size: 13, weight: .semibold))
                 Text("Select text anywhere and press ⌥⌘R.").font(.system(size: 11.5)).foregroundStyle(.secondary)
             }
         }

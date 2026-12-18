@@ -13,8 +13,8 @@ enum SettingsSection: Int, CaseIterable, Identifiable {
     var subtitle: String {
         switch self {
         case .voices: return "Who reads to you, and how they sound."
-        case .cleanup: return "How Lark decides what's worth reading."
-        case .library: return "What Lark keeps, and for how long."
+        case .cleanup: return "How Canto decides what's worth reading."
+        case .library: return "What Canto keeps, and for how long."
         case .general: return "Permissions, shortcuts and appearance."
         }
     }
@@ -79,7 +79,7 @@ struct SettingsRoot: View {
                 Spacer()
                 HStack(spacing: 8) {
                     LarkMark(size: 22)
-                    Text("Lark").font(.system(size: 12, weight: .semibold))
+                    Text("Canto").font(.system(size: 12, weight: .semibold))
                     Text("0.1").font(.system(size: 11)).foregroundStyle(.tertiary)
                 }
                 .padding(12)
@@ -228,7 +228,7 @@ struct VoicesTab: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Label("Your Mac only has robotic-sounding voices installed", systemImage: "exclamationmark.bubble")
                             .font(.headline)
-                        Text("Apple keeps its Siri voices for its own apps. For a natural voice, either add your ElevenLabs key below (for Callum and others), or download a free Premium voice: open Spoken Content, click the ⓘ next to System Voice, choose Manage Voices, and download an English voice marked Premium, such as Ava, Zoe or Jamie. Lark switches to it automatically.")
+                        Text("Apple keeps its Siri voices for its own apps. For a natural voice, either add your ElevenLabs key below (for Callum and others), or download a free Premium voice: open Spoken Content, click the ⓘ next to System Voice, choose Manage Voices, and download an English voice marked Premium, such as Ava, Zoe or Jamie. Canto switches to it automatically.")
                             .font(.callout).foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                         Button("Open Spoken Content Settings") {
@@ -410,7 +410,7 @@ struct FilterTab: View {
             Section {
                 Toggle("Remove common clutter with built-in rules (free, instant)", isOn: $settings.rulesFilterEnabled)
                 Toggle("Use an AI model to spot spam the rules miss", isOn: $settings.aiFilterEnabled)
-                Text("Lark sends only the first few lines of each paragraph and asks the model which ones to skip, so each page costs very little. Enabled providers are tried from top to bottom; if one fails or hits its limit, the next one is used.")
+                Text("Canto sends only the first few lines of each paragraph and asks the model which ones to skip, so each page costs very little. Enabled providers are tried from top to bottom; if one fails or hits its limit, the next one is used.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("AI providers (tried in this order)") {
@@ -508,7 +508,7 @@ struct GeneralTab: View {
                     openPane("Privacy_Accessibility")
                 }
                 permissionRow("Screen Recording", ok: screenOK,
-                              detail: "Only used when an app hides its text, so Lark can scan the screen instead.") {
+                              detail: "Only used when an app hides its text, so Canto can scan the screen instead.") {
                     ScreenOCR.requestPermission()
                     openPane("Privacy_ScreenCapture")
                 }
@@ -520,7 +520,7 @@ struct GeneralTab: View {
                 shortcut("⌥⌘P", "Pause / resume")
                 shortcut("⌥⌘→  /  ⌥⌘←", "Next / previous passage")
                 shortcut("⌥⌘.", "Stop")
-                Text("Right-click selected text → Services → Read with Lark also works in most apps.")
+                Text("Right-click selected text → Services → Read with Canto also works in most apps.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("Appearance") {

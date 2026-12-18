@@ -4,35 +4,11 @@ import Combine
 
 /// Lark's mark: a bird in flight drawn as two soft wings. `flap` moves the wings
 /// (-1 = down stroke, 0 = glide, 1 = up stroke) so the icon can come alive while reading.
-enum LarkGlyph {
+extension LarkGlyph {
 
-    /// A lark in flight, in profile: arched body, small beak, forked tail, one wing swept up and back.
-    /// `flap` (-1…1) moves the wing. One filled shape.
-    static func path(in r: CGRect, flap: CGFloat, quillWeight: CGFloat = 0) -> CGPath {
-        let f = max(-1, min(1, flap))
-        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: r.minX + x * r.width, y: r.minY + y * r.height) }
-        let body = CGMutablePath()
-        body.move(to: p(0.06, 0.30))                                                             // upper tail tip
-        body.addCurve(to: p(0.70, 0.57), control1: p(0.30, 0.39), control2: p(0.52, 0.57))       // back
-        body.addCurve(to: p(0.80, 0.61), control1: p(0.74, 0.61), control2: p(0.77, 0.62))       // crown
-        body.addLine(to: p(0.95, 0.555))                                                         // beak
-        body.addCurve(to: p(0.74, 0.465), control1: p(0.86, 0.52), control2: p(0.80, 0.465))     // throat
-        body.addCurve(to: p(0.20, 0.22), control1: p(0.57, 0.37), control2: p(0.38, 0.22))       // belly
-        body.addLine(to: p(0.10, 0.15))                                                          // lower tail tip
-        body.addLine(to: p(0.20, 0.265))                                                         // tail notch
-        body.closeSubpath()
-        let tipX = 0.18 - 0.04 * f, tipY = 0.86 + 0.10 * f
-        let wing = CGMutablePath()
-        wing.move(to: p(0.42, 0.44))
-        wing.addCurve(to: p(tipX, tipY), control1: p(0.44, 0.66 + 0.04 * f), control2: p(0.30, 0.80 + 0.08 * f))
-        wing.addCurve(to: p(0.62, 0.50), control1: p(0.40, 0.80 + 0.06 * f), control2: p(0.56, 0.66 + 0.03 * f))
-        wing.closeSubpath()
-        return body.union(wing)
-    }
-
-    static let goldColors: [NSColor] = [NSColor(red: 0.98, green: 0.88, blue: 0.62, alpha: 1),
-                                        NSColor(red: 0.83, green: 0.65, blue: 0.33, alpha: 1),
-                                        NSColor(red: 0.62, green: 0.45, blue: 0.20, alpha: 1)]
+    static let goldColors: [NSColor] = [NSColor(red: 1, green: 1, blue: 1, alpha: 1),
+                                        NSColor(red: 0.90, green: 0.91, blue: 0.95, alpha: 1),
+                                        NSColor(red: 0.78, green: 0.78, blue: 0.84, alpha: 1)]
 
     /// Black-on-clear template image for the menu bar (macOS tints it to match the bar).
     static func menuBarImage(flap: CGFloat) -> NSImage {

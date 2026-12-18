@@ -4,3 +4,5 @@ build/
 *.xcodeproj/
 .DS_Store
 *.provisionprofile
+ios/Lark.xcodeproj/
+ios/local.xcconfig

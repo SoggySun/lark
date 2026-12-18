@@ -162,7 +162,7 @@ final class AppState: ObservableObject {
                 }
             } else if paragraphs.isEmpty {
                 ScreenOCR.requestPermission()
-                status = "Allow Screen Recording for Lark, then try again."
+                status = "Allow Screen Recording for Canto, then try again."
                 isWorking = false
                 return
             }
@@ -307,7 +307,7 @@ final class AppState: ObservableObject {
             if let used = r.aiProviderUsed { bits.append("tidied by \(used)") }
             else if settings.aiFilterEnabled && !r.aiErrors.isEmpty { bits.append("rules only (AI unavailable)") }
             status = bits.joined(separator: " · ")
-            if let e = r.aiErrors.first { NSLog("Lark AI filter: %@", e) }
+            if let e = r.aiErrors.first { NSLog("Canto AI filter: %@", e) }
             isWorking = false
         } else {
             status = "\(toRead.count) paragraphs"
@@ -349,7 +349,7 @@ final class AppState: ObservableObject {
     private func ensureAccessibility() -> Bool {
         if TextCapture.hasAccessibility { return true }
         TextCapture.requestAccessibility()
-        status = "Allow Accessibility for Lark in System Settings, then try again."
+        status = "Allow Accessibility for Canto in System Settings, then try again."
         return false
     }
 }
@@ -385,28 +385,7 @@ enum Browser {
         return err == nil
     }
 
-    /// For sites without a "Next" link: …/619 → …/620, chapter-619 → chapter-620, ch_7 → ch_8.
-    static func guessNextChapter(_ url: URL) -> URL? {
-        var comps = url.pathComponents.filter { $0 != "/" }
-        guard let last = comps.last else { return nil }
-        let patterns = [#"^(\d+)$"#, #"^((?:chapter|chap|ch|c|episode|ep)[-_]?)(\d+)(.*)$"#, #"^(.*[-_](?:chapter|chap|ch|episode|ep)[-_]?)(\d+)(.*)$"#]
-        for pat in patterns {
-            guard let re = try? NSRegularExpression(pattern: pat, options: [.caseInsensitive]),
-                  let m = re.firstMatch(in: last, range: NSRange(last.startIndex..., in: last)) else { continue }
-            let ns = last as NSString
-            if m.numberOfRanges == 2, let n = Int(ns.substring(with: m.range(at: 1))) {
-                comps[comps.count - 1] = String(n + 1)
-            } else if m.numberOfRanges >= 3, let n = Int(ns.substring(with: m.range(at: 2))) {
-                let rest = m.numberOfRanges > 3 ? ns.substring(with: m.range(at: 3)) : ""
-                comps[comps.count - 1] = ns.substring(with: m.range(at: 1)) + String(n + 1) + rest
-            } else { continue }
-            var u = URLComponents(url: url, resolvingAgainstBaseURL: false)
-            u?.path = "/" + comps.joined(separator: "/")
-            u?.query = nil
-            return u?.url
-        }
-        return nil
-    }
+    static func guessNextChapter(_ url: URL) -> URL? { NextChapter.guess(url) }
 
     /// "Chapter 619 – Absolute Regression – Fenrir Realm — Safari" → without the browser's name.
     static func cleanTitle(_ t: String, appName: String?) -> String {

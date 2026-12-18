@@ -1,9 +1,9 @@
 # Architecture
 
-Lark is a Swift Package (`Package.swift`) with one executable target. `scripts/build-app.sh` wraps the binary into `Lark.app` using `Support/Info.plist`, draws the app icon, signs it (hardened runtime) and registers the right-click service.
+Canto is a Swift Package (`Package.swift`) with one executable target. `scripts/build-app.sh` wraps the binary into `Canto.app` using `Support/Info.plist`, draws the app icon, signs it (hardened runtime) and registers the right-click service.
 
 ```
-Sources/Lark/
+Sources/Canto/
   App/      entry point, menus, app state (the reading pipeline), logo and Dock icon
   Capture/  selected text, window text, screen text recognition, hotkeys, right-click service, shortcuts
   Filter/   hidden-character stripping, clutter rules, AI providers, main-text finder, web pages
@@ -36,12 +36,12 @@ EPUBs are unpacked with `ditto`, then the package file, spine and table of conte
 
 ## Web novels in the browser
 
-Lark reads the page as the browser shows it (many reading sites load chapters with JavaScript, so downloading the page again would miss the story). For the next chapter it uses the page's "Next" link, or the next number in the address, tells the browser to open it over Apple Events, waits until the new chapter has loaded, and keeps reading.
+Canto reads the page as the browser shows it (many reading sites load chapters with JavaScript, so downloading the page again would miss the story). For the next chapter it uses the page's "Next" link, or the next number in the address, tells the browser to open it over Apple Events, waits until the new chapter has loaded, and keeps reading.
 
 ## Storage and security (`Store/SecureStore.swift`, `Store/Keychain.swift`)
 
-- Everything Lark writes (library, books, audio, timings) is sealed with AES-256-GCM. The key is created on first launch and never leaves the Mac. If it can't be read, Lark doesn't replace it or save anything.
-- Secrets (that key and your API keys) live in one Keychain item when Lark is signed with a developer certificate (a Team ID), since macOS then keeps "Always Allow" across updates. Ad-hoc builds keep them in `secrets.sealed`, encrypted with a key in `.lark-key`, both owner-only files in Lark's folder; otherwise macOS would ask for the login password after every update. Secrets found in the Keychain are moved over once.
+- Everything Canto writes (library, books, audio, timings) is sealed with AES-256-GCM. The key is created on first launch and never leaves the Mac. If it can't be read, Canto doesn't replace it or save anything.
+- Secrets (that key and your API keys) live in one Keychain item when Canto is signed with a developer certificate (a Team ID), since macOS then keeps "Always Allow" across updates. Ad-hoc builds keep them in `secrets.sealed`, encrypted with a key in `.lark-key`, both owner-only files in Canto's folder; otherwise macOS would ask for the login password after every update. Secrets found in the Keychain are moved over once.
 - The web cache is kept in memory only.
 - Network: https only, except to services on the same Mac (`NetworkPolicy`).
 - Hardened runtime, with only the Apple Events entitlement (to talk to browsers).

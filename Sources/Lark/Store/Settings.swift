@@ -259,7 +259,7 @@ final class Settings: ObservableObject {
     /// and moves off a robotic voice once if a natural one is available.
     func ensureNaturalVoices() {
         let natural = VoiceCatalog.naturalSystemVoices()
-        NSLog("Lark: %d natural Mac voices found", natural.count)
+        NSLog("Canto: %d natural Mac voices found", natural.count)
         for v in natural.reversed() where !voices.contains(where: { $0.voiceID == v.identifier }) {
             voices.insert(VoiceProfile(name: v.name, kind: .system, voiceID: v.identifier, note: VoiceCatalog.label(v)), at: 0)
         }

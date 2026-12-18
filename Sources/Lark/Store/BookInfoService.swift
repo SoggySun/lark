@@ -227,7 +227,7 @@ enum BookInfoService {
 
     private static func getJSON(_ url: URL) async -> [String: Any]? {
         var req = URLRequest(url: url, timeoutInterval: 15)
-        req.setValue("Lark/1.0 (macOS reading app; https://github.com)", forHTTPHeaderField: "User-Agent")
+        req.setValue("Canto/1.0 (macOS reading app; https://github.com)", forHTTPHeaderField: "User-Agent")
         guard let (data, resp) = try? await URLSession.shared.data(for: req),
               (resp as? HTTPURLResponse)?.statusCode == 200 else { return nil }
         return try? JSONSerialization.jsonObject(with: data) as? [String: Any]

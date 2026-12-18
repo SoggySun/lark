@@ -38,7 +38,11 @@ enum Keychain {
     // MARK: Vault
 
     /// True when Lark is signed with a developer certificate (a Team ID): the Keychain then works properly.
+    #if os(iOS)
+    static let usesKeychain = true   // the iPhone Keychain is per-app and never prompts
+    #else
     static let usesKeychain: Bool = SigningInfo.teamID != nil
+    #endif
 
     private static func vault() -> [String: String] {
         if let cache { return cache }
@@ -164,6 +168,7 @@ enum Keychain {
     }
 }
 
+#if os(macOS)
 /// How this copy of Lark is signed.
 enum SigningInfo {
     /// The Apple developer Team ID, or nil for ad-hoc / unsigned builds.
@@ -178,3 +183,4 @@ enum SigningInfo {
         return dict[kSecCodeInfoTeamIdentifier as String] as? String
     }()
 }
+#endif

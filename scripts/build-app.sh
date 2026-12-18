@@ -1,12 +1,12 @@
 #!/bin/bash
-# Builds Lark.app into ./build and registers its right-click service.
+# Builds Canto.app into ./build and registers its right-click service.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 swift build -c release
 BIN="$(swift build -c release --show-bin-path)/Lark"
 
-APP="build/Lark.app"
+APP="build/Canto.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/Lark"

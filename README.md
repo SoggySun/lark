@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/logo.png" width="128" alt="Lark"></p>
+<p align="center"><img src="docs/logo.png" width="128" alt="Canto"></p>
 
-<h1 align="center">Lark</h1>
+<h1 align="center">Canto</h1>
 
 <p align="center"><b>A Mac app that reads to you.</b><br>
 Web novels, articles, EPUB books and anything you select, read aloud in natural voices, with the clutter left out.</p>
@@ -26,29 +26,29 @@ Web novels, articles, EPUB books and anything you select, read aloud in natural 
 
 ## What it is
 
-Lark turns reading into listening. Select text in any app and press **⌥⌘R**, point it at the chapter open in your browser, or add your EPUB books, and it reads to you in an ElevenLabs voice (such as Callum), a voice you've designed, or a free voice on your Mac.
+Canto turns reading into listening. Select text in any app and press **⌥⌘R**, point it at the chapter open in your browser, or add your EPUB books, and it reads to you in an ElevenLabs voice (such as Callum), a voice you've designed, or a free voice on your Mac.
 
-What makes it different is that it knows **what not to read**. Web pages are full of menus, ads, "please vote" plugs, author's notes and, on some reading sites, invisible anti-copy characters and watermark lines. Lark strips all of that and reads only the story, then turns the page to the next chapter on its own.
+What makes it different is that it knows **what not to read**. Web pages are full of menus, ads, "please vote" plugs, author's notes and, on some reading sites, invisible anti-copy characters and watermark lines. Canto strips all of that and reads only the story, then turns the page to the next chapter on its own.
 
 ## Features
 
 - **Read anything, anywhere.**
   - Select text in any app and press **⌥⌘R**.
-  - Or **right-click → Services → Read with Lark**.
+  - Or **right-click → Services → Read with Canto**.
   - With nothing selected, ⌥⌘R reads the main text of the window you're looking at.
 - **Web novels.** Reads the chapter open in Safari, Chrome, Arc, Brave or Edge as you see it (including sites that load chapters with JavaScript), and opens the next chapter automatically.
-- **Your bookshelf.** Drop in EPUBs. Lark identifies each book (author, first release, genres, cover and summary) from Wikipedia, Open Library and Google Books, shows chapters and listening time, and remembers your place down to the paragraph.
+- **Your bookshelf.** Drop in EPUBs. Canto identifies each book (author, first release, genres, cover and summary) from Wikipedia, Open Library and Google Books, shows chapters and listening time, and remembers your place down to the paragraph.
 - **Words light up as they're read.** The current passage is highlighted word by word in time with the voice. Click any paragraph, or drag the progress bar, to jump there.
 - **Knows what to skip.**
   - Built-in rules and a "main text" finder that work with no AI at all.
-  - An optional AI pass with the model of your choice: Ollama on your Mac (free and private), or Gemini, Groq, OpenRouter, DeepSeek, Claude, OpenAI, Grok or Perplexity. Lark falls back to the next one if a model hits its limit.
+  - An optional AI pass with the model of your choice: Ollama on your Mac (free and private), or Gemini, Groq, OpenRouter, DeepSeek, Claude, OpenAI, Grok or Perplexity. Canto falls back to the next one if a model hits its limit.
 - **Voices.**
   - Any voice in your ElevenLabs account, including ones you design or clone.
   - Mac voices, or a free local voice model such as Kokoro.
   - Expressiveness and delivery controls for long reads.
 - **Lives in your menu bar.** A dropdown with what's playing and quick actions, global shortcuts, and a floating mini player. A full window with Reader, Books and Readings when you want it.
 - **Black and gold.** A calm reading design with serif type, five other accent colours, and light mode support.
-- **Private by design.** Everything Lark stores is encrypted on your Mac. Optional Sign in with Apple and end-to-end encrypted iCloud sync (see [Privacy](#privacy-and-security)).
+- **Private by design.** Everything Canto stores is encrypted on your Mac. Optional Sign in with Apple and end-to-end encrypted iCloud sync (see [Privacy](#privacy-and-security)).
 
 ## Requirements
 
@@ -58,16 +58,16 @@ What makes it different is that it knows **what not to read**. Web pages are ful
 
 ## Install
 
-1. Download **Lark-arm64.zip** from [Releases](../../releases/latest) and unzip it.
-2. Move **Lark.app** to your Applications folder.
-3. The app isn't notarised by Apple yet, so the first time, **right-click Lark.app → Open → Open**. If macOS says the app is damaged, run this once:
+1. Download **Canto-arm64.zip** from [Releases](../../releases/latest) and unzip it.
+2. Move **Canto.app** to your Applications folder.
+3. The app isn't notarised by Apple yet, so the first time, **right-click Canto.app → Open → Open**. If macOS says the app is damaged, run this once:
    ```bash
-   xattr -dr com.apple.quarantine /Applications/Lark.app
+   xattr -dr com.apple.quarantine /Applications/Canto.app
    ```
-4. When asked, allow **Accessibility** in System Settings → Privacy & Security. Lark needs it to read selected text and windows.
+4. When asked, allow **Accessibility** in System Settings → Privacy & Security. Canto needs it to read selected text and windows.
 5. Open **Settings → Voices**, paste your ElevenLabs API key and click **Load my ElevenLabs voices**, or pick a Mac voice.
 
-## Using Lark
+## Using Canto
 
 | How | What it does |
 | --- | --- |
@@ -76,16 +76,16 @@ What makes it different is that it knows **what not to read**. Web pages are ful
 | **⌥⌘P** | Pause / resume |
 | **⌥⌘→ / ⌥⌘←** | Next / previous passage |
 | **⌥⌘.** | Stop |
-| Right-click → **Services → Read with Lark** | Read exactly what you selected |
-| Right-click → **Services → Read with Lark (Clean Up First)** | Clean up the selection, then read it |
-| Menu bar → Lark | What's playing, and read from selection, browser tab, window or clipboard |
-| **Space**, **⌘N**, **⌘O**, **⌘,** | In Lark's window: play/pause, new reading, add books, settings |
+| Right-click → **Services → Read with Canto** | Read exactly what you selected |
+| Right-click → **Services → Read with Canto (Clean Up First)** | Clean up the selection, then read it |
+| Menu bar → Canto | What's playing, and read from selection, browser tab, window or clipboard |
+| **Space**, **⌘N**, **⌘O**, **⌘,** | In Canto's window: play/pause, new reading, add books, settings |
 
-If **Read with Lark** doesn't appear under Services, turn it on in System Settings → Keyboard → Keyboard Shortcuts → Services → Text. You can also give it your own shortcut there.
+If **Read with Canto** doesn't appear under Services, turn it on in System Settings → Keyboard → Keyboard Shortcuts → Services → Text. You can also give it your own shortcut there.
 
-**Free AI clean-up:** install [Ollama](https://ollama.com) and run `ollama pull llama3.2:3b`. Lark uses it automatically. The built-in rules work without it.
+**Free AI clean-up:** install [Ollama](https://ollama.com) and run `ollama pull llama3.2:3b`. Canto uses it automatically. The built-in rules work without it.
 
-**Better free voices:** download a Premium voice in System Settings → Accessibility → Spoken Content → System Voice → Manage Voices, and Lark switches to it.
+**Better free voices:** download a Premium voice in System Settings → Accessibility → Spoken Content → System Voice → Manage Voices, and Canto switches to it.
 
 ## Build from source
 
@@ -94,8 +94,8 @@ You need Xcode 16 or later, or the matching Swift toolchain, on an Apple silicon
 ```bash
 git clone https://github.com/IamTarfeeKham/lark.git
 cd lark
-./scripts/build-app.sh      # builds build/Lark.app
-open build/Lark.app
+./scripts/build-app.sh      # builds build/Canto.app
+open build/Canto.app
 ```
 
 | Command | Result |
@@ -103,7 +103,23 @@ open build/Lark.app
 | `./scripts/build-app.sh` | Builds, signs (hardened runtime) and registers the right-click service |
 | `LARK_SIGN_IDENTITY=… LARK_PROFILE=… ./scripts/build-app.sh` | Release build with Sign in with Apple and iCloud ([docs/Release.md](docs/Release.md)) |
 | `./scripts/notarize.sh` | Notarises a release build and makes a shareable zip |
-| `LARK_DATA_DIR=/tmp/lark open build/Lark.app` | Runs with a separate, throwaway library (for testing) |
+| `LARK_DATA_DIR=/tmp/lark open build/Canto.app` | Runs with a separate, throwaway library (for testing) |
+
+## Canto for iPhone
+
+An iPhone app lives in [`ios/`](ios). It needs iOS 26.1 or later and shares Canto's engine (voices, clean-up, EPUB reader, karaoke highlighting) with the Mac app. It has four tabs (Home, Books, Readings, Search), a glass mini player that tucks into the tab bar, lock-screen controls, background audio, and a **Read with Canto** action in Safari's share sheet.
+
+Install it on your own iPhone with a free Apple ID (no paid developer account):
+
+```bash
+brew install xcodegen
+cd ios
+cp local.xcconfig.example local.xcconfig   # put your Personal Team ID in it
+xcodegen
+open Lark.xcodeproj                        # pick your iPhone, press Run
+```
+
+Free-account apps expire after 7 days; re-run from Xcode (or re-sign with SideStore or AltStore) to renew. Add books through the Files picker or by opening an EPUB in Canto. There is no iCloud sync between Mac and iPhone, because that needs the paid account.
 
 ## How it works
 
@@ -119,10 +135,10 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for more.
 
 ## Privacy and security
 
-- **No Lark server, no analytics, no tracking.**
+- **No Canto server, no analytics, no tracking.**
 - **Encrypted on your Mac.** Your library, imported books, saved audio and word timings are encrypted with AES-256. The key never leaves this Mac and is never synced.
 - **Keys stay local.** Your ElevenLabs and AI keys are stored encrypted on this Mac and only sent to their own services.
-- **No password prompts.** Builds signed with an Apple developer certificate keep secrets in the macOS Keychain. Builds without one (including the current download) keep them in an encrypted file in Lark's private folder, readable only by your user account, because macOS would otherwise ask for your password after every update.
+- **No password prompts.** Builds signed with an Apple developer certificate keep secrets in the macOS Keychain. Builds without one (including the current download) keep them in an encrypted file in Canto's private folder, readable only by your user account, because macOS would otherwise ask for your password after every update.
 - **Secure connections only.** Everything goes over https. Plain http is allowed only to services running on your own Mac (Ollama, a local voice server). Web pages and audio are cached in memory, never on disk.
 - **Hardened runtime.** The app only has the extra permission it needs to talk to Safari and Chrome.
 - **What leaves your Mac, and only when you use it:**
@@ -136,7 +152,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for more.
 - **Not notarised yet,** so the first launch needs right-click → Open.
 - **Sign in with Apple and iCloud sync** need a build signed with an Apple Developer account. The public download keeps everything on one Mac.
 - Apple's Siri voices aren't available to other apps; for natural free voices, use a Premium Mac voice or a local model.
-- Lark reads only what you can already see. Respect each site's terms and the authors whose work you listen to.
+- Canto reads only what you can already see. Respect each site's terms and the authors whose work you listen to.
 
 ## Roadmap
 
@@ -149,7 +165,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for more.
 
 - Word-highlight animation adapted from [Encore](https://github.com/IamTarfeeKham/encore).
 - Book details from [Wikipedia](https://www.wikipedia.org), [Open Library](https://openlibrary.org) and [Google Books](https://books.google.com).
-- Voices by [ElevenLabs](https://elevenlabs.io) and Apple. "ElevenLabs" is a trademark of its owner; Lark is an independent project and isn't affiliated with or endorsed by ElevenLabs or Apple.
+- Voices by [ElevenLabs](https://elevenlabs.io) and Apple. "ElevenLabs" is a trademark of its owner; Canto is an independent project and isn't affiliated with or endorsed by ElevenLabs or Apple.
 
 ## License
 

@@ -68,7 +68,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         CachePolicy.apply()
         if !SecureStore.isAvailable {
             let a = NSAlert()
-            a.messageText = "Lark can't open its secure storage"
+            a.messageText = "Canto can't open its secure storage"
             a.informativeText = SecureStore.Unavailable.keychain.localizedDescription
             a.runModal()
         }

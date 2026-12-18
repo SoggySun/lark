@@ -14,7 +14,7 @@ enum WebExtractor {
         var errorDescription: String? {
             switch self {
             case .http(let c): return c == 403 || c == 503
-                ? "That site blocked Lark (\(c)). Open the page in your browser and use ⌥⌘R instead."
+                ? "That site blocked Canto (\(c)). Open the page in your browser and use ⌥⌘R instead."
                 : "The page couldn't be loaded (HTTP \(c))."
             case .notHTML: return "That link isn't a web page."
             case .empty: return "No readable text was found on that page."

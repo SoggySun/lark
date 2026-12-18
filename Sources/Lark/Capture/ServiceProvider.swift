@@ -13,7 +13,7 @@ final class ServiceProvider: NSObject {
 
     private func handle(_ pboard: NSPasteboard, clean: Bool, error: AutoreleasingUnsafeMutablePointer<NSString?>) {
         guard let text = pboard.string(forType: .string), !text.isBlank else {
-            error.pointee = "Lark didn't receive any text." as NSString
+            error.pointee = "Canto didn't receive any text." as NSString
             return
         }
         Task { @MainActor in

@@ -184,7 +184,7 @@ struct NewReadingView: View {
             VStack(alignment: .leading, spacing: Spacing.section) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("New reading").font(.reading(30, weight: .semibold)).tracking(-0.3)
-                    Text("Paste a chapter link or any text. Lark removes clutter and reads it aloud.")
+                    Text("Paste a chapter link or any text. Canto removes clutter and reads it aloud.")
                         .font(.system(size: 13)).foregroundStyle(.secondary)
                 }
 
@@ -234,7 +234,7 @@ struct NewReadingView: View {
                     }
                 }
 
-                Text("Anywhere on your Mac: select text and press ⌥⌘R, or right-click → Services → Read with Lark.")
+                Text("Anywhere on your Mac: select text and press ⌥⌘R, or right-click → Services → Read with Canto.")
                     .font(.system(size: 11)).foregroundStyle(.tertiary)
             }
             .padding(.horizontal, Spacing.gutter)

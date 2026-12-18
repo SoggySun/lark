@@ -1,5 +1,15 @@
 import SwiftUI
+#if canImport(AppKit)
 import AppKit
+typealias PlatformView = NSView
+typealias PlatformFont = NSFont
+typealias PlatformColor = NSColor
+#else
+import UIKit
+typealias PlatformView = UIView
+typealias PlatformFont = UIFont
+typealias PlatformColor = UIColor
+#endif
 import CoreText
 import Combine
 
@@ -10,25 +20,46 @@ import Combine
 /// across it, its letters lift a touch as they light and settle back, and a faint glow follows
 /// the word being spoken. Timings come from the voice (ElevenLabs reports them exactly; Mac
 /// voices are estimated and corrected word by word).
-struct KaraokePassage: NSViewRepresentable {
+/// Where the view finds the player (the Mac and iPhone apps each have their own state object).
+enum KaraokeSource {
+    #if os(macOS)
+    @MainActor static var player: () -> SpeechPlayer = { AppState.shared.player }
+    #else
+    @MainActor static var player: () -> SpeechPlayer = { fatalError("KaraokeSource.player not set") }
+    #endif
+}
+
+struct KaraokePassage {
     let text: String
     let fontSize: CGFloat
     let lineSpacing: CGFloat
 
-    func makeNSView(context: Context) -> KaraokePassageView { KaraokePassageView() }
-
-    func updateNSView(_ v: KaraokePassageView, context: Context) {
-        v.configure(text: text, fontSize: fontSize, lineSpacing: lineSpacing)
-    }
-
-    func sizeThatFits(_ proposal: ProposedViewSize, nsView: KaraokePassageView, context: Context) -> CGSize? {
+    private func size(_ proposal: ProposedViewSize) -> CGSize {
         let width = proposal.width ?? 600
         return CGSize(width: width,
                       height: KaraokePassageView.measure(text: text, fontSize: fontSize, lineSpacing: lineSpacing, width: width).height)
     }
 }
 
-final class KaraokePassageView: NSView {
+#if os(macOS)
+extension KaraokePassage: NSViewRepresentable {
+    func makeNSView(context: Context) -> KaraokePassageView { KaraokePassageView() }
+    func updateNSView(_ v: KaraokePassageView, context: Context) {
+        v.configure(text: text, fontSize: fontSize, lineSpacing: lineSpacing)
+    }
+    func sizeThatFits(_ proposal: ProposedViewSize, nsView: KaraokePassageView, context: Context) -> CGSize? { size(proposal) }
+}
+#else
+extension KaraokePassage: UIViewRepresentable {
+    func makeUIView(context: Context) -> KaraokePassageView { KaraokePassageView() }
+    func updateUIView(_ v: KaraokePassageView, context: Context) {
+        v.configure(text: text, fontSize: fontSize, lineSpacing: lineSpacing)
+    }
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: KaraokePassageView, context: Context) -> CGSize? { size(proposal) }
+}
+#endif
+
+final class KaraokePassageView: PlatformView {
     private let dim = CALayer()
     private let glowHost = CALayer()
     private let litHost = CALayer()
@@ -57,18 +88,30 @@ final class KaraokePassageView: NSView {
     /// The highlight runs a hair ahead of the voice so it feels in step rather than behind.
     private let lead = 0.06
 
+    #if os(macOS)
     override var isFlipped: Bool { true }
+    override init(frame: NSRect) { super.init(frame: frame); setUp() }
+    required init?(coder: NSCoder) { fatalError() }
+    private var root: CALayer { layer! }
+    private var screenScale: CGFloat { window?.backingScaleFactor ?? 2 }
+    #else
+    override init(frame: CGRect) { super.init(frame: frame); setUp() }
+    required init?(coder: NSCoder) { fatalError() }
+    private var root: CALayer { layer }
+    private var screenScale: CGFloat { traitCollection.displayScale }
+    #endif
 
-    override init(frame: NSRect) {
-        super.init(frame: frame)
+    private func setUp() {
+        #if os(macOS)
         wantsLayer = true
         layer = CALayer()
+        #endif
         for l in [dim, glowHost, litHost] {
             l.actions = ["contents": NSNull(), "bounds": NSNull(), "position": NSNull(), "opacity": NSNull()]
-            layer?.addSublayer(l)
+            root.addSublayer(l)
         }
         MainActor.assumeIsolated {
-            let p = AppState.shared.player
+            let p = KaraokeSource.player()
             p.$timings.receive(on: RunLoop.main).sink { [weak self] _ in
                 self?.adoptTimings()
             }.store(in: &subs)
@@ -77,17 +120,20 @@ final class KaraokePassageView: NSView {
             }.store(in: &subs)
         }
     }
-    required init?(coder: NSCoder) { fatalError() }
 
     // MARK: Text layout
 
-    static func font(_ size: CGFloat) -> NSFont {
-        let base = NSFont.systemFont(ofSize: size)
+    static func font(_ size: CGFloat) -> PlatformFont {
+        let base = PlatformFont.systemFont(ofSize: size)
+        #if os(macOS)
         if let serif = base.fontDescriptor.withDesign(.serif), let f = NSFont(descriptor: serif, size: size) { return f }
+        #else
+        if let rounded = base.fontDescriptor.withDesign(.rounded) { return UIFont(descriptor: rounded, size: size) }
+        #endif
         return base
     }
 
-    static func attributed(_ text: String, fontSize: CGFloat, lineSpacing: CGFloat, color: NSColor) -> NSAttributedString {
+    static func attributed(_ text: String, fontSize: CGFloat, lineSpacing: CGFloat, color: PlatformColor) -> NSAttributedString {
         let para = NSMutableParagraphStyle()
         para.lineSpacing = lineSpacing
         para.lineBreakMode = .byWordWrapping
@@ -97,7 +143,7 @@ final class KaraokePassageView: NSView {
     }
 
     static func measure(text: String, fontSize: CGFloat, lineSpacing: CGFloat, width: CGFloat) -> CGSize {
-        let fs = CTFramesetterCreateWithAttributedString(attributed(text, fontSize: fontSize, lineSpacing: lineSpacing, color: .white))
+        let fs = CTFramesetterCreateWithAttributedString(attributed(text, fontSize: fontSize, lineSpacing: lineSpacing, color: PlatformColor.white))
         let s = CTFramesetterSuggestFrameSizeWithConstraints(fs, CFRange(location: 0, length: 0), nil,
                                                              CGSize(width: width, height: .greatestFiniteMagnitude), nil)
         return CGSize(width: width, height: ceil(s.height) + 4)
@@ -114,37 +160,35 @@ final class KaraokePassageView: NSView {
     /// (When the reading moves on, the next passage's timings can arrive a moment before this view
     /// is swapped out; using them here would point at words that aren't in this text.)
     private func adoptTimings(rebuildIfSame: Bool = true) {
-        let (t, owner) = MainActor.assumeIsolated { (AppState.shared.player.timings, AppState.shared.player.timedText) }
+        let (t, owner) = MainActor.assumeIsolated { (KaraokeSource.player().timings, KaraokeSource.player().timedText) }
         let usable = owner == text ? t : []
         guard usable != timings else { return }
         timings = usable
         if rebuildIfSame { rebuildWords() }
     }
 
-    override func layout() {
-        super.layout()
-        if abs(builtWidth - bounds.width) > 0.5 { rebuild() }
-    }
+    private func relayout() { if abs(builtWidth - bounds.width) > 0.5 { rebuild() } }
+    private func attached() { if window != nil { rebuild() } }
 
-    override func viewDidMoveToWindow() {
-        super.viewDidMoveToWindow()
-        if window != nil { rebuild() }
-    }
-
-    override func viewDidChangeEffectiveAppearance() {
-        super.viewDidChangeEffectiveAppearance()
-        rebuild()
-    }
-
+    #if os(macOS)
+    override func layout() { super.layout(); relayout() }
+    override func viewDidMoveToWindow() { super.viewDidMoveToWindow(); attached() }
+    override func viewDidChangeEffectiveAppearance() { super.viewDidChangeEffectiveAppearance(); rebuild() }
     private var isDark: Bool { effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua }
+    #else
+    override func layoutSubviews() { super.layoutSubviews(); relayout() }
+    override func didMoveToWindow() { super.didMoveToWindow(); attached() }
+    override func traitCollectionDidChange(_ previous: UITraitCollection?) { super.traitCollectionDidChange(previous); rebuild() }
+    private var isDark: Bool { traitCollection.userInterfaceStyle == .dark }
+    #endif
 
     /// Renders the text once into an image; letters are windows onto that image.
     private func rebuild() {
-        guard !text.isEmpty, bounds.width > 10, let window else { return }
+        guard !text.isEmpty, bounds.width > 10, window != nil else { return }
         builtWidth = bounds.width
-        let scale = window.backingScaleFactor
+        let scale = screenScale
         let size = Self.measure(text: text, fontSize: fontSize, lineSpacing: lineSpacing, width: bounds.width)
-        let ink = isDark ? NSColor(red: 0.95, green: 0.92, blue: 0.86, alpha: 1) : NSColor(white: 0.08, alpha: 1)
+        let ink = isDark ? PlatformColor(red: 0.95, green: 0.92, blue: 0.86, alpha: 1) : PlatformColor(white: 0.08, alpha: 1)
         let attr = Self.attributed(text, fontSize: fontSize, lineSpacing: lineSpacing, color: ink)
         let fs = CTFramesetterCreateWithAttributedString(attr)
         let frame = CTFramesetterCreateFrame(fs, CFRange(location: 0, length: 0), CGPath(rect: CGRect(origin: .zero, size: size), transform: nil), nil)
@@ -215,7 +259,7 @@ final class KaraokePassageView: NSView {
             CGRect(x: r.minX / size.width, y: r.minY / size.height, width: r.width / size.width, height: r.height / size.height)
         }
         // A warm gold glow on the word being spoken.
-        let glowColor = (isDark ? NSColor(red: 1.0, green: 0.85, blue: 0.55, alpha: 1) : NSColor(red: 0.55, green: 0.40, blue: 0.15, alpha: 1)).cgColor
+        let glowColor = (isDark ? PlatformColor(red: 1.0, green: 0.85, blue: 0.55, alpha: 1) : PlatformColor(red: 0.55, green: 0.40, blue: 0.15, alpha: 1)).cgColor
         for w in timings {
             // Never trust a range blindly: skip anything outside this text.
             guard w.lower >= 0, w.lower < w.upper, w.lower < rects.count else { continue }
@@ -250,7 +294,7 @@ final class KaraokePassageView: NSView {
                 l.actions = ["transform": NSNull(), "position": NSNull()]
                 let m = CAGradientLayer()
                 m.startPoint = CGPoint(x: 0, y: 0.5); m.endPoint = CGPoint(x: 1, y: 0.5)
-                m.colors = [NSColor.black.cgColor, NSColor.black.cgColor, NSColor.clear.cgColor, NSColor.clear.cgColor]
+                m.colors = [PlatformColor.black.cgColor, PlatformColor.black.cgColor, PlatformColor.clear.cgColor, PlatformColor.clear.cgColor]
                 let span = 4 * width
                 m.locations = [0, NSNumber(value: Double((2 * width - 0.05 * width) / span)),
                                NSNumber(value: Double((2 * width + 0.05 * width) / span)), 1]
@@ -296,7 +340,7 @@ final class KaraokePassageView: NSView {
     /// Re-anchors every Core Animation timeline to the voice's current position.
     func resync() {
         guard window != nil, !letters.isEmpty else { return }
-        let (clockNow, playing, rate) = MainActor.assumeIsolated { AppState.shared.player.clock() }
+        let (clockNow, playing, rate) = MainActor.assumeIsolated { KaraokeSource.player().clock() }
         let now = clockNow + lead
         let mediaNow = CACurrentMediaTime()
         func media(_ t: Double) -> CFTimeInterval { mediaNow + (t - now) / rate }

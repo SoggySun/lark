@@ -1,5 +1,12 @@
 import Foundation
+#if canImport(AppKit)
 import AppKit
+typealias PlatformImage = NSImage
+#else
+import UIKit
+typealias PlatformImage = UIImage
+#endif
+import Compression
 
 // MARK: - Model
 
@@ -63,7 +70,7 @@ final class BookStore: ObservableObject {
         return dir
     }()
     private var indexFile: URL { root.appendingPathComponent("books.json") }
-    private var coverCache: [UUID: NSImage] = [:]
+    private var coverCache: [UUID: PlatformImage] = [:]
 
     private init() {
         if let d = try? SecureStore.read(indexFile), let b = try? JSONDecoder().decode([Book].self, from: d) { books = b }
@@ -187,10 +194,10 @@ final class BookStore: ObservableObject {
         update(id) { $0.finishedChapters.insert(chapter) }
     }
 
-    func cover(_ book: Book) -> NSImage? {
+    func cover(_ book: Book) -> PlatformImage? {
         if let c = coverCache[book.id] { return c }
         guard let f = book.coverFile else { return nil }
-        let img = (try? SecureStore.read(root.appendingPathComponent(book.folder).appendingPathComponent(f))).flatMap(NSImage.init(data:))
+        let img = (try? SecureStore.read(root.appendingPathComponent(book.folder).appendingPathComponent(f))).flatMap(PlatformImage.init(data:))
         coverCache[book.id] = img
         return img
     }
@@ -209,15 +216,66 @@ enum EPUB {
         }
     }
 
-    /// EPUBs are zip files; `ditto` (built into macOS) unpacks them.
+    /// EPUBs are zip files. A small reader (stored + deflate entries) works on every platform.
     static func unpack(_ src: URL, to dest: URL) throws {
         try FileManager.default.createDirectory(at: dest, withIntermediateDirectories: true)
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/usr/bin/ditto")
-        p.arguments = ["-x", "-k", src.path, dest.path]
-        try p.run()
-        p.waitUntilExit()
-        guard p.terminationStatus == 0 else { throw Failure.notEPUB }
+        guard let zip = try? Data(contentsOf: src, options: .mappedIfSafe), zip.count > 22 else { throw Failure.notEPUB }
+        func u16(_ o: Int) -> Int { Int(zip[o]) | Int(zip[o + 1]) << 8 }
+        func u32(_ o: Int) -> Int { u16(o) | u16(o + 2) << 16 }
+        // End-of-central-directory record: scan back for its signature.
+        var eocd = -1
+        var i = zip.count - 22
+        while i >= max(0, zip.count - 65_557) {
+            if u32(i) == 0x0605_4b50 { eocd = i; break }
+            i -= 1
+        }
+        guard eocd >= 0 else { throw Failure.notEPUB }
+        var entry = u32(eocd + 16)
+        var total = 0
+        for _ in 0..<u16(eocd + 10) {
+            guard entry + 46 <= zip.count, u32(entry) == 0x0201_4b50 else { throw Failure.notEPUB }
+            let method = u16(entry + 10), csize = u32(entry + 20), usize = u32(entry + 24)
+            let nameLen = u16(entry + 28), extraLen = u16(entry + 30), commentLen = u16(entry + 32)
+            let local = u32(entry + 42)
+            guard entry + 46 + nameLen <= zip.count else { throw Failure.notEPUB }
+            let name = String(decoding: zip[(entry + 46)..<(entry + 46 + nameLen)], as: UTF8.self)
+            entry += 46 + nameLen + extraLen + commentLen
+            guard !name.hasSuffix("/"), !name.isEmpty else { continue }
+            // Never write outside the book folder.
+            guard !name.hasPrefix("/"), !name.split(separator: "/").contains("..") else { continue }
+            let out = dest.appendingPathComponent(name)
+            guard local + 30 <= zip.count, u32(local) == 0x0403_4b50 else { throw Failure.notEPUB }
+            let start = local + 30 + u16(local + 26) + u16(local + 28)
+            guard start + csize <= zip.count else { throw Failure.notEPUB }
+            // A hostile file can claim a huge size; cap each entry and the whole book (zip-bomb guard).
+            total += usize
+            guard usize <= 64_000_000, total <= 400_000_000 else { throw Failure.notEPUB }
+            let raw = zip[start..<(start + csize)]
+            let body: Data
+            switch method {
+            case 0: body = Data(raw)
+            case 8:
+                guard let d = inflate(raw, size: usize) else { throw Failure.notEPUB }
+                body = d
+            default: throw Failure.notEPUB
+            }
+            try FileManager.default.createDirectory(at: out.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try body.write(to: out)
+        }
+    }
+
+    /// Raw deflate (what zip stores) → bytes.
+    private static func inflate(_ data: Data, size: Int) -> Data? {
+        if size == 0 { return Data() }
+        var out = Data(count: size)
+        let n = out.withUnsafeMutableBytes { dst in
+            data.withUnsafeBytes { src in
+                compression_decode_buffer(dst.bindMemory(to: UInt8.self).baseAddress!, size,
+                                          src.bindMemory(to: UInt8.self).baseAddress!, data.count,
+                                          nil, COMPRESSION_ZLIB)
+            }
+        }
+        return n == size ? out : nil
     }
 
     static func read(folder: URL, folderName: String) throws -> Book {

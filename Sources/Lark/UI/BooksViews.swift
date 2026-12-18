@@ -10,7 +10,7 @@ enum BookImport {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [UTType(filenameExtension: "epub") ?? .data]
         panel.allowsMultipleSelection = true
-        panel.message = "Choose EPUB books to add to Lark"
+        panel.message = "Choose EPUB books to add to Canto"
         panel.prompt = "Add"
         NSApp.activate(ignoringOtherApps: true)
         if panel.runModal() == .OK {
@@ -164,7 +164,7 @@ struct BookshelfView: View {
 
     private var summary: String {
         let n = books.books.count
-        guard n > 0 else { return "Add EPUB files and Lark reads them to you, chapter by chapter." }
+        guard n > 0 else { return "Add EPUB files and Canto reads them to you, chapter by chapter." }
         let hours = Double(books.books.reduce(0) { $0 + $1.wordCount }) / (165 * settings.speed * 60)
         let h = max(1, Int(hours.rounded()))
         return "\(n) book\(n == 1 ? "" : "s") · about \(h.formatted()) hour\(h == 1 ? "" : "s") of listening"
@@ -174,7 +174,7 @@ struct BookshelfView: View {
         VStack(spacing: 14) {
             Image(systemName: "books.vertical").font(.system(size: 36, weight: .light)).foregroundStyle(.tertiary)
             Text("Drop EPUB files here").font(.system(size: 16, weight: .semibold))
-            Text("Lark finds out what each book is (author, first release, genres and length) and keeps your place.")
+            Text("Canto finds out what each book is (author, first release, genres and length) and keeps your place.")
                 .font(.system(size: 12.5)).foregroundStyle(.secondary).multilineTextAlignment(.center).frame(maxWidth: 380)
             Button { BookImport.choose() } label: { Label("Choose Files…", systemImage: "plus") }
                 .buttonStyle(.larkPrimary).padding(.top, 4)

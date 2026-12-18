@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>Lark</string>
+    <string>Canto</string>
     <key>CFBundleDisplayName</key>
-    <string>Lark</string>
+    <string>Canto</string>
     <key>CFBundleIdentifier</key>
     <string>app.lark.reader</string>
     <key>CFBundleExecutable</key>
@@ -25,7 +25,7 @@
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSAppleEventsUsageDescription</key>
-    <string>Lark reads the text you select so it can speak it aloud.</string>
+    <string>Canto reads the text you select so it can speak it aloud.</string>
     <key>NSAppTransportSecurity</key>
     <dict>
         <!-- https everywhere; plain http only to this Mac (local AI model or voice server). -->
@@ -40,7 +40,7 @@
             <key>NSMenuItem</key>
             <dict>
                 <key>default</key>
-                <string>Read with Lark</string>
+                <string>Read with Canto</string>
             </dict>
             <key>NSMessage</key>
             <string>readText</string>
@@ -58,7 +58,7 @@
             <key>NSMenuItem</key>
             <dict>
                 <key>default</key>
-                <string>Read with Lark (Clean Up First)</string>
+                <string>Read with Canto (Clean Up First)</string>
             </dict>
             <key>NSMessage</key>
             <string>readTextCleaned</string>

@@ -38,7 +38,7 @@ enum AIClient {
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         if let key { req.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization") }
-        if config.kind == .openRouter { req.setValue("Lark", forHTTPHeaderField: "X-Title") }
+        if config.kind == .openRouter { req.setValue("Canto", forHTTPHeaderField: "X-Title") }
         let body: [String: Any] = [
             "model": config.model,
             "messages": [

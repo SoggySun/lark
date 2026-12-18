@@ -1,7 +1,9 @@
 import Foundation
 import AuthenticationServices
 import Security
+#if canImport(AppKit)
 import AppKit
+#endif
 
 /// Sign in with Apple.
 ///
@@ -73,7 +75,11 @@ final class Account: NSObject, ObservableObject {
 /// Reads the app's own code-signing entitlements, to know which cloud features it's allowed to use.
 enum Entitlements {
     static func has(_ key: String) -> Bool {
+        #if os(macOS)
         guard let task = SecTaskCreateFromSelf(nil) else { return false }
         return SecTaskCopyValueForEntitlement(task, key as CFString, nil) != nil
+        #else
+        return false   // iCloud sync needs the paid developer account; the iPhone build runs without it
+        #endif
     }
 }

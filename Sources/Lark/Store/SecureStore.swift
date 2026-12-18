@@ -15,7 +15,7 @@ enum SecureStore {
     enum Unavailable: LocalizedError {
         case keychain
         var errorDescription: String? {
-            "Lark can't reach its key in your Keychain, so it won't open or save your library. Quit and reopen Lark, then choose Always Allow."
+            "Canto can't reach its key in your Keychain, so it won't open or save your library. Quit and reopen Canto, then choose Always Allow."
         }
     }
 
@@ -94,7 +94,7 @@ enum NetworkPolicy {
     enum Refused: LocalizedError {
         case insecure(String)
         var errorDescription: String? {
-            switch self { case .insecure(let h): return "Lark only connects to \(h) over a secure (https) connection." }
+            switch self { case .insecure(let h): return "Canto only connects to \(h) over a secure (https) connection." }
         }
     }
 

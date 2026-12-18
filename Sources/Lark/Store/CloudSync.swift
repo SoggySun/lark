@@ -148,7 +148,7 @@ final class CloudSync: ObservableObject {
         guard let ck = error as? CKError else { return error.localizedDescription }
         switch ck.code {
         case .notAuthenticated: return "Sign in to iCloud in System Settings to sync."
-        case .networkUnavailable, .networkFailure: return "Offline. Lark will sync when you're back online."
+        case .networkUnavailable, .networkFailure: return "Offline. Canto will sync when you're back online."
         case .quotaExceeded: return "Your iCloud storage is full."
         default: return ck.localizedDescription
         }

@@ -54,7 +54,7 @@ struct MiniPlayerView: View {
         let accent = Accent.color(settings.accent)
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(state.current?.title ?? "Lark").font(.system(size: 11.5, weight: .semibold)).lineLimit(1)
+                Text(state.current?.title ?? "Canto").font(.system(size: 11.5, weight: .semibold)).lineLimit(1)
                 Spacer()
                 Button(action: onClose) { Image(systemName: "xmark").font(.system(size: 9, weight: .bold)) }
                     .buttonStyle(.borderless).foregroundStyle(.secondary).opacity(hover ? 1 : 0)
